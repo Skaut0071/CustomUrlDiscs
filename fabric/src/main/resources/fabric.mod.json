@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "customurldiscs",
+  "version": "${version}",
+  "name": "CustomUrlDiscs",
+  "description": "Client-side popup to replace vanilla music disc audio from URLs via yt-dlp + ffmpeg. NOTE: downloads yt-dlp from GitHub on first URL use, after your confirmation. You are responsible for the audio you download.",
+  "authors": ["Skaut0071"],
+  "contact": {
+    "homepage": "https://github.com/Skaut0071/CustomUrlDiscs",
+    "issues": "https://github.com/Skaut0071/CustomUrlDiscs/issues",
+    "sources": "https://github.com/Skaut0071/CustomUrlDiscs"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.skaut0071.customurldiscs.fabric.CustomUrlDiscsFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "fabric-api": "*"
+  }
+}

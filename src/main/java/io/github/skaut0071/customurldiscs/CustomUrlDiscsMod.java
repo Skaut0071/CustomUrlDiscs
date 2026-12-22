@@ -33,10 +33,7 @@ public class CustomUrlDiscsMod {
     }
 
     private void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            DiscDownloader.ensureResourcePackExists();
-            DiscUnlocks.load();
-        });
+        event.enqueueWork(CustomUrlDiscsCommon::setup);
     }
 
     private void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
@@ -45,13 +42,6 @@ public class CustomUrlDiscsMod {
     }
 
     private void onClientTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        DiscDownloader.autoEnableOnce(mc);
-        DiscUnlocks.tick(mc);
-        DiscPlayer.tick(mc);
-
-        while (OPEN_MENU_KEY.consumeClick()) {
-            mc.setScreenAndShow(new DiscScreen());
-        }
+        CustomUrlDiscsCommon.tick(Minecraft.getInstance(), OPEN_MENU_KEY);
     }
 }

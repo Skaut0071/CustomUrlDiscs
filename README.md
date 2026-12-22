@@ -21,15 +21,15 @@ A **fully client-side** NeoForge mod that lets you replace the music of any vani
 ## Requirements
 
 - Minecraft **26.3**
-- NeoForge **26.3.0.119** or newer
+- **NeoForge** 26.3.0.119 or newer, **or** Fabric Loader 0.20.1+ with [Fabric API](https://modrinth.com/mod/fabric-api) (0.170.0+26.3)
 - Java 25 (bundled with the game)
 
 On first use of a URL the mod downloads **yt-dlp** (after you accept an in-game notice) into `customurldiscs/bin` in your game folder. If yt-dlp is already installed on your system, it is used instead. **ffmpeg** (and optionally **deno**) are *not* downloaded: install them yourself for audio conversion. You can update yt-dlp from the menu if YouTube errors appear.
 
 ## Installation
 
-1. Install NeoForge for Minecraft 26.3.
-2. Put `customurldiscs-<version>.jar` into your `mods` folder.
+1. Install NeoForge **or** Fabric (plus Fabric API) for Minecraft 26.3.
+2. Put the matching jar into your `mods` folder: `customurldiscs-<version>.jar` (NeoForge) or `customurldiscs-fabric-<version>.jar` (Fabric).
 3. Start the game and press **M**.
 
 ## Building from source
@@ -38,7 +38,16 @@ On first use of a URL the mod downloads **yt-dlp** (after you accept an in-game 
 ./gradlew build
 ```
 
-The jar appears in `build/libs/`. To test in a development client, run `./gradlew runClient`.
+The NeoForge jar appears in `build/libs/`. To test in a development client, run `./gradlew runClient`.
+
+Fabric version (needs Java 25 to run Gradle):
+
+```
+cd fabric
+./gradlew build
+```
+
+The jar appears in `fabric/build/libs/`. Both builds share the same source code in `src/main/java`; only the small entrypoints differ.
 
 ## Notes
 
