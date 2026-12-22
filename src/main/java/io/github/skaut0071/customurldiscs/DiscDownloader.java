@@ -160,7 +160,7 @@ public class DiscDownloader {
         }
     }
 
-    private static boolean isLocalFilePath(String input) {
+    public static boolean isLocalFilePath(String input) {
         try {
             Path p = Path.of(input);
             return Files.isRegularFile(p);

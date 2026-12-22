@@ -83,6 +83,23 @@ public class DiscScreen extends Screen {
 
     private long confirmResetAllUntilMs = 0L;
 
+    // Typed values kept while the consent screen is open (init() rebuilds the widgets)
+    private String savedUrl, savedTitle, savedStart, savedEnd;
+
+    /** Opens the consent notice if a download of yt-dlp would be needed. Returns true if it was opened. */
+    private boolean askConsentIfNeeded(Runnable thenRun) {
+        if (this.minecraft == null || !ToolManager.needsDownloadConsent()) return false;
+        savedUrl = urlBox.getValue();
+        savedTitle = titleBox.getValue();
+        savedStart = startBox.getValue();
+        savedEnd = endBox.getValue();
+        this.minecraft.setScreenAndShow(new ConsentScreen(this, () -> {
+            statusText = "§aAccepted. Click the button again to continue.";
+            if (thenRun != null) thenRun.run();
+        }));
+        return true;
+    }
+
     public DiscScreen() {
         super(Component.literal("CustomUrlDiscs"));
         DiscConfig.load();
@@ -252,7 +269,7 @@ public class DiscScreen extends Screen {
         addRenderableWidget(resetAllButton);
 
         // Spodní řádek
-        int bottomY = row3Y + 42;
+        int bottomY = row3Y + 50;
         boolean packEnabled = DiscDownloader.isPackEnabled();
         if (!packEnabled) {
             enablePackButton = Button.builder(Component.literal("§eEnable Pack"), btn -> {
@@ -276,6 +293,14 @@ public class DiscScreen extends Screen {
                     .build();
         }
         addRenderableWidget(closeButton);
+
+        if (savedUrl != null) {
+            urlBox.setValue(savedUrl);
+            titleBox.setValue(savedTitle);
+            startBox.setValue(savedStart);
+            endBox.setValue(savedEnd);
+            savedUrl = savedTitle = savedStart = savedEnd = null;
+        }
 
         updateButtonsActive();
         updateIdleStatus();
@@ -417,6 +442,7 @@ public class DiscScreen extends Screen {
             statusText = "§cPlease paste a URL or pick a local file.";
             return;
         }
+        if (!DiscDownloader.isLocalFilePath(source) && askConsentIfNeeded(null)) return;
 
         if (this.minecraft != null && DiscPlayer.isPlayingDisc(selectedDisc.id())) {
             DiscPlayer.stop(this.minecraft);
@@ -515,6 +541,7 @@ public class DiscScreen extends Screen {
     }
 
     private void startUpdateYtDlp() {
+        if (askConsentIfNeeded(null)) return;
         setBusy(true);
         progress = 0.3f;
         CompletableFuture.runAsync(() -> {
@@ -555,16 +582,16 @@ public class DiscScreen extends Screen {
         int gridStartX = centerX - gridWidth / 2;
         int gridStartY = 28;
 
-        graphics.centeredText(this.font, this.title, centerX, 11, 0xFFFFFF);
+        graphics.centeredText(this.font, this.title, centerX, 11, 0xFFFFFFFF);
 
         // Stav nástrojů vlevo nahoře
         if (toolsChecked) {
             String tools = (hasYtDlp ? "§a●" : "§c●") + "§7 yt-dlp  "
                     + (hasFfmpeg ? "§a●" : "§c●") + "§7 ffmpeg  "
                     + (hasDeno ? "§a●" : "§c●") + "§7 deno";
-            graphics.text(this.font, tools, 8, 10, 0xFFFFFF);
+            graphics.text(this.font, tools, 8, 10, 0xFFFFFFFF);
         } else {
-            graphics.text(this.font, "§7Checking tools...", 8, 10, 0xAAAAAA);
+            graphics.text(this.font, "§7Checking tools...", 8, 10, 0xFFAAAAAA);
         }
 
         // Vykreslení ikon disků + stavového zabarvení
@@ -610,7 +637,7 @@ public class DiscScreen extends Screen {
         if (selectedDisc == null) {
             boolean hasPlayer = this.minecraft != null && DiscPlayer.hasPortablePlayer(this.minecraft);
             String hint = hasPlayer ? "§7No disc selected" : "§7No disc selected §8(need Jukebox/Note Block to play)";
-            graphics.centeredText(this.font, hint, centerX, infoY, 0xAAAAAA);
+            graphics.centeredText(this.font, hint, centerX, infoY, 0xFFAAAAAA);
         } else {
             String title = DiscConfig.getTitle(selectedDisc.id());
             String stateTag;
@@ -619,12 +646,12 @@ public class DiscScreen extends Screen {
             } else {
                 stateTag = " §7[Default]";
             }
-            graphics.centeredText(this.font, "Disc: §f" + selectedDisc.label() + stateTag, centerX, infoY, 0xFFFFFF);
+            graphics.centeredText(this.font, "Disc: §f" + selectedDisc.label() + stateTag, centerX, infoY, 0xFFFFFFFF);
         }
 
         // Progress bar
         int barX = centerX - 155;
-        int barY = infoY + 80;
+        int barY = infoY + 78;
         int barW = 310;
         int barH = 8;
         graphics.fill(barX, barY, barX + barW, barY + barH, 0xFF222222);
@@ -634,7 +661,7 @@ public class DiscScreen extends Screen {
             graphics.fill(barX + 1, barY + 1, barX + Math.max(2, filled - 1), barY + barH - 1, color);
         }
 
-        graphics.centeredText(this.font, statusText, centerX, barY + 11, 0xDDDDDD);
+        graphics.centeredText(this.font, statusText, centerX, barY + 10, 0xFFDDDDDD);
     }
 
     @Override

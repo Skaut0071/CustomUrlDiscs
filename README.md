@@ -4,13 +4,17 @@ A **fully client-side** NeoForge mod that lets you replace the music of any vani
 
 <p align="center"><img src="src/main/resources/icon.png" width="160" alt="CustomUrlDiscs icon"></p>
 
+> [!WARNING]
+> **This mod downloads an external program.** When you first use a URL, it downloads **yt-dlp** from <https://github.com/yt-dlp/yt-dlp/releases> into your game folder. The mod asks for your confirmation in-game first; if you decline, nothing is downloaded and only local audio files work.
+> **You are responsible for the audio you download** and for following copyright law and website terms. Read the full [DISCLAIMER](DISCLAIMER.md).
+
 ## Features
 
 - Press **M** to open the disc menu.
 - Pick a disc you own, paste a URL or choose a local file (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`), and click **Download & Apply**.
 - Optional custom title, start and end time, and loudness normalization.
 - Preview a disc in the background (needs a Jukebox or Note Block in your inventory).
-- Everything is saved in an auto-generated resource pack (`resourcepacks/CustomUrlDiscs`), which the mod enables automatically.
+- Local audio files work without any download. Everything is saved in an auto-generated resource pack (`resourcepacks/CustomUrlDiscs`), which the mod enables automatically.
 - **Export ZIP** saves the pack to share with friends.
 - Discs unlock per world/server once you have held the vanilla disc (Creative mode has all of them).
 
@@ -20,7 +24,7 @@ A **fully client-side** NeoForge mod that lets you replace the music of any vani
 - NeoForge **26.3.0.119** or newer
 - Java 25 (bundled with the game)
 
-The mod downloads these helper tools on first use: **yt-dlp**, **ffmpeg** and **deno**. They are stored in the mod's own folder in your game directory. You can update yt-dlp from the menu if YouTube errors appear.
+On first use of a URL the mod downloads **yt-dlp** (after you accept an in-game notice) into `customurldiscs/bin` in your game folder. If yt-dlp is already installed on your system, it is used instead. **ffmpeg** (and optionally **deno**) are *not* downloaded: install them yourself for audio conversion. You can update yt-dlp from the menu if YouTube errors appear.
 
 ## Installation
 

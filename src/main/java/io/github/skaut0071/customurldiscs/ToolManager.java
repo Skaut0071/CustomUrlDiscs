@@ -35,6 +35,37 @@ public class ToolManager {
                 .resolve("bin");
     }
 
+    public static Path getConsentFile() {
+        return Minecraft.getInstance().gameDirectory.toPath()
+                .resolve("customurldiscs")
+                .resolve("consent.properties");
+    }
+
+    /** True once the user accepted the external download notice (saved on disk). */
+    public static boolean hasConsent() {
+        try {
+            Path f = getConsentFile();
+            return Files.exists(f) && Files.readString(f, StandardCharsets.UTF_8).contains("accepted=true");
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    public static void saveConsent() {
+        try {
+            Path f = getConsentFile();
+            Files.createDirectories(f.getParent());
+            Files.writeString(f, "accepted=true\naccepted_at=" + java.time.Instant.now() + "\ntool=yt-dlp\n", StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /** True when using a URL would make the mod download yt-dlp and the user has not accepted the notice yet. */
+    public static boolean needsDownloadConsent() {
+        return !hasConsent() && findYtDlpCommand() == null;
+    }
+
     public static Path getLocalYtDlpPath() {
         return getBinDir().resolve(isWindows() ? "yt-dlp.exe" : "yt-dlp");
     }
@@ -68,6 +99,9 @@ public class ToolManager {
             return existing;
         }
 
+        if (!hasConsent()) {
+            throw new IOException("Download not accepted. Use local files only, or accept the notice first.");
+        }
         onStatus.accept("§eFirst run: downloading yt-dlp...");
         Files.createDirectories(getBinDir());
 
