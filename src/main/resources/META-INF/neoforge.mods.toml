@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "customurldiscs"
+version = "1.0.0"
+displayName = "CustomUrlDiscs"
+authors = "Skaut0071"
+logoFile = "icon.png"
+description = "Client-side popup to replace vanilla music disc audio from URLs via yt-dlp + ffmpeg."
+
+[[dependencies.customurldiscs]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.customurldiscs]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "CLIENT"
